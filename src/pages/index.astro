@@ -1,0 +1,311 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+const allTags = Array.from(
+  new Set(sortedProjects.flatMap((project) => project.data.tags))
+).sort();
+
+const experience = [
+  {
+    role: "Software Engineer II",
+    team: "Google Cloud",
+    company: "Google",
+    period: "Jul 2025 — Present",
+    location: "Kraków, Poland",
+    bullets: [
+      "Build and scale distributed backend services for Google Cloud data products.",
+      "Design high-throughput, asynchronous big data pipelines and large-scale data processing and migration workflows.",
+      "Focus on production reliability, latency optimization, and safe multi-region rollouts.",
+    ],
+    tags: ["Kotlin", "Java", "Go", "C++", "gRPC", "Protobuf", "Big Data", "Distributed Systems"],
+    current: true,
+  },
+  {
+    role: "C++ Software Developer",
+    team: "5G Base Station R&D (promoted from Intern & Working Student)",
+    company: "Nokia",
+    period: "Jul 2022 — Jun 2025",
+    location: "Kraków, Poland",
+    bullets: [
+      "Engineered real-time C++ algorithms within the 5G L2 Packet Scheduler, operating under strict sub-millisecond latency and memory constraints.",
+      "Co-developed a cross-component 5G Beamforming feature, modeling spatial signal allocation and coordinating complex control-flow across base-station subsystems.",
+      "Implemented core scheduling algorithms for 5G Spectrum Slicing, dynamically partitioning radio resources across network slices to guarantee QoS.",
+    ],
+    tags: ["C++", "STL", "Boost", "Google Test", "5G L2 Scheduler", "Linux", "Git", "Gerrit"],
+    current: false,
+  },
+];
+
+const education = [
+  {
+    degree: "B.Eng. in Technical Physics",
+    school: "AGH University of Science and Technology",
+    period: "Oct 2019 — Feb 2023",
+    level: "Engineering Degree",
+    grade: "Final Grade: 4.5 / 5.0",
+    description:
+      "Engineering Thesis: \"Numerical simulation of transient fluid flow with Crank-Nicolson method\" — 2D incompressible Navier-Stokes PDE solver and stability analysis across Reynolds numbers.",
+  },
+  {
+    degree: "B.Eng. in Ecological Sources of Energy",
+    school: "AGH University of Science and Technology",
+    period: "Oct 2016 — Jun 2020",
+    level: "Engineering Degree",
+    grade: "Final Grade: 4.0 / 5.0",
+    description:
+      "Focus: Thermodynamics, Fluid Mechanics & Heat Transfer.",
+  },
+];
+
+const skillGroups = [
+  {
+    category: "Languages",
+    items: ["C++", "Kotlin", "Java", "Python", "Go", "SQL", "Bash"],
+  },
+  {
+    category: "Cloud & Distributed Systems",
+    items: ["GCP", "Cloud Spanner", "gRPC", "Protobuf", "Microservices", "Big Data Pipelines"],
+  },
+  {
+    category: "Numerical & Simulation",
+    items: ["PDE / ODE Solvers", "Crank-Nicolson FDM", "Monte Carlo", "Markov Chains", "Ray Tracing"],
+  },
+  {
+    category: "Build & Tooling",
+    items: ["Bazel", "Linux", "Git", "Gerrit", "GTest / JUnit", "CI/CD", "LaTeX"],
+  },
+];
+---
+
+<Layout title="Konrad Markowski — Software Engineer">
+  <!-- Hero Section -->
+  <section class="mb-20 md:mb-28">
+    <div class="inline-flex items-center gap-2 rounded-full border border-forest-500/20 bg-forest-500/10 px-3 py-1 text-xs font-medium text-forest-300 mb-6">
+      <span class="h-1.5 w-1.5 rounded-full bg-forest-400"></span>
+      Software Engineer II @ Google Cloud • Kraków, Poland
+    </div>
+
+    <div class="flex items-center gap-3 sm:gap-4">
+      <img src="/logo.svg" alt="Konrad Markowski logo" class="h-10 w-10 shrink-0 sm:h-14 sm:w-14 drop-shadow-[0_0_24px_rgba(95,163,109,0.25)]" />
+      <h1 class="text-3xl font-bold tracking-tight text-stone-100 sm:text-5xl">
+        <span class="bg-gradient-to-r from-forest-200 via-forest-300 to-forest-400 bg-clip-text text-transparent">Konrad Markowski</span>
+      </h1>
+    </div>
+
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-stone-400 sm:text-lg">
+      Software Engineer at <strong class="font-medium text-stone-200">Google</strong> building distributed backend systems and <strong class="font-medium text-stone-200">big data pipelines</strong>. Previously engineered low-latency <strong class="font-medium text-stone-200">C++</strong> algorithms for a <strong class="font-medium text-stone-200">5G scheduler</strong> at <strong class="font-medium text-stone-200">Nokia</strong>. B.Eng. graduate in Technical Physics from <strong class="font-medium text-stone-200">AGH University</strong> with a background in <strong class="font-medium text-stone-200">numerical methods</strong> and <strong class="font-medium text-stone-200">physical simulations</strong>.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href="https://github.com/kmarkows"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-stone-800 bg-stone-900/70 px-4 py-2.5 text-sm font-medium text-stone-200 transition hover:border-stone-700 hover:bg-stone-800"
+      >
+        <svg class="h-4 w-4 text-stone-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+        </svg>
+        github.com/kmarkows
+      </a>
+      <a
+        href="mailto:konrad.markowski97@gmail.com"
+        class="inline-flex items-center gap-2 rounded-xl border border-stone-800/60 bg-transparent px-4 py-2.5 text-sm font-medium text-stone-400 transition hover:border-stone-700 hover:text-stone-200"
+      >
+        konrad.markowski97@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- Work Experience Section -->
+  <section id="experience" class="mb-20 scroll-mt-24">
+    <div class="mb-8 flex items-center justify-between">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-forest-400">Career</span>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-stone-100">Work Experience</h2>
+      </div>
+    </div>
+
+    <div class="relative space-y-6 before:absolute before:bottom-2 before:left-[11px] before:top-2 before:w-px before:bg-stone-800">
+      {experience.map((item) => (
+        <div class="relative pl-9">
+          <!-- Timeline node -->
+          <span
+            class={`absolute left-0 top-6 flex h-6 w-6 items-center justify-center rounded-full border ${
+              item.current
+                ? 'border-forest-500/40 bg-forest-500/10'
+                : 'border-stone-700 bg-stone-900'
+            }`}
+          >
+            <span
+              class={`h-2 w-2 rounded-full ${
+                item.current ? 'bg-forest-400 shadow-[0_0_8px_rgba(95,163,109,0.8)]' : 'bg-stone-500'
+              }`}
+            />
+          </span>
+
+          <div class="rounded-2xl border border-stone-800/80 bg-stone-900/40 p-6 transition hover:border-stone-700/80 hover:bg-stone-900/60">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-semibold text-stone-100">{item.role}</h3>
+                  {item.current && (
+                    <span class="rounded-full border border-forest-500/30 bg-forest-500/10 px-2 py-0.5 text-[11px] font-medium text-forest-300">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <p class="mt-0.5 text-sm font-medium text-forest-400">
+                  {item.company} <span class="text-stone-600">•</span> <span class="font-normal text-stone-300">{item.team}</span> <span class="text-stone-600">•</span> <span class="font-normal text-stone-400">{item.location}</span>
+                </p>
+              </div>
+              <span class="inline-flex w-fit shrink-0 items-center rounded-lg border border-stone-800 bg-stone-950/60 px-3 py-1 font-mono text-xs text-stone-400">
+                {item.period}
+              </span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-stone-400">
+              {item.bullets.map((bullet) => (
+                <li class="flex gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-forest-500/60"></span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            {item.tags && item.tags.length > 0 && (
+              <div class="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-stone-800/60">
+                {item.tags.map((tag) => (
+                  <span class="rounded-md bg-stone-800/70 px-2.5 py-1 font-mono text-[11px] text-stone-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="mb-20 scroll-mt-24">
+    <div class="mb-8">
+      <span class="font-mono text-xs uppercase tracking-wider text-forest-400">Academic Background</span>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight text-stone-100">Education</h2>
+    </div>
+
+    <div class="grid gap-5">
+      {education.map((edu) => (
+        <div class="rounded-2xl border border-stone-800/80 bg-stone-900/40 p-6 transition hover:border-stone-700/80 hover:bg-stone-900/60">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-semibold text-stone-100">{edu.degree}</h3>
+                <span class="rounded-full border border-forest-500/30 bg-forest-500/10 px-2.5 py-0.5 text-[11px] font-medium text-forest-300">
+                  {edu.level}
+                </span>
+                <span class="rounded-full border border-bark-500/30 bg-bark-500/10 px-2.5 py-0.5 text-[11px] font-medium text-bark-300">
+                  {edu.grade}
+                </span>
+              </div>
+              <p class="mt-0.5 text-sm font-medium text-forest-400">{edu.school}</p>
+            </div>
+            <span class="inline-flex w-fit items-center rounded-lg border border-stone-800 bg-stone-950/60 px-3 py-1 font-mono text-xs text-stone-400">
+              {edu.period}
+            </span>
+          </div>
+
+          <p class="mt-3 text-sm leading-relaxed text-stone-400">
+            {edu.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills" class="mb-20 scroll-mt-24">
+    <div class="mb-8">
+      <span class="font-mono text-xs uppercase tracking-wider text-forest-400">Technical Stack</span>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight text-stone-100">Skills & Tooling</h2>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      {skillGroups.map((group) => (
+        <div class="rounded-2xl border border-stone-800/80 bg-stone-900/40 p-5">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-stone-400">
+            {group.category}
+          </h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {group.items.map((skill) => (
+              <span class="rounded-lg border border-stone-800 bg-stone-950/60 px-3 py-1.5 font-mono text-xs text-stone-200">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="scroll-mt-24">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-forest-400">Portfolio</span>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-stone-100">Selected Projects</h2>
+      </div>
+    </div>
+
+    {sortedProjects.length > 0 ? (
+      <>
+        <div class="mt-6 flex flex-wrap gap-2" id="tag-filters">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active rounded-lg border border-forest-500/40 bg-forest-500/15 px-3 py-1.5 font-mono text-xs font-medium text-forest-300 transition"
+          >
+            All ({sortedProjects.length})
+          </button>
+          {allTags.map((tag) => (
+            <button
+              type="button"
+              data-filter={tag}
+              class="filter-btn rounded-lg border border-stone-800 bg-stone-900/60 px-3 py-1.5 font-mono text-xs text-stone-400 transition hover:border-stone-700 hover:text-stone-200"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-8 grid gap-5 sm:grid-cols-2" id="projects-grid">
+          {sortedProjects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              description={project.data.description}
+              tags={project.data.tags}
+              githubUrl={project.data.githubUrl}
+              liveUrl={project.data.liveUrl}
+              featured={project.data.featured}
+              year={project.data.year}
+              status={project.data.status}
+            />
+          ))}
+        </div>
+      </>
+    ) : (
+      <div class="mt-6 rounded-2xl border border-dashed border-stone-800 bg-stone-900/20 p-10 text-center">
+        <p class="text-sm font-medium text-stone-300">Projects section coming soon</p>
+        <p class="mt-1 text-xs text-stone-500">
+          Markdown entries added to <code class="font-mono text-stone-400">src/content/projects/</code> will automatically render here.
+        </p>
+      </div>
+    )}
+  </section>
+</Layout>
